@@ -3200,7 +3200,7 @@ section,
 }
 
 .about .image-stack .main-image-wrapper .floating-card .card-icon i {
-  color: #000000;
+  color: #ffffff;
   font-size: 1.2rem;
 }
 
@@ -7096,11 +7096,4 @@ section,
   .error-404 .search-box {
     margin: 0 20px;
   }
-}
-
-/*--------------------------------------------------------------
-# Starter Section Section
---------------------------------------------------------------*/
-.starter-section {
-  /* Add your styles here */
 }
