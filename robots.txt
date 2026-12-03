@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /ShowersHotel/forms/
+
+Sitemap: https://binemugha.github.io/ShowersHotel/sitemap.xml

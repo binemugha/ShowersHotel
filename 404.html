@@ -6,6 +6,7 @@
  <meta content="width=device-width, initial-scale=1.0" name="viewport">
  <title>Page Not Found | Showers Hotel</title>
  <meta name="description" content="The page you requested could not be found. Return to Showers Hotel or explore rooms, dining, and local information.">
+ <meta name="robots" content="noindex, follow">
 
  <!-- Favicons -->
  <link href="assets/img/favicon.png" rel="icon">
@@ -52,10 +53,10 @@
  <a href="index.html" class="logo d-flex align-items-center">
  <!-- Uncomment the line below if you also wish to use an image logo -->
  <!-- <img src="assets/img/logo.webp" alt=""> -->
- <h1 class="sitename">Showers Hotel</h1>
+ <span class="sitename">Showers Hotel</span>
  </a>
 
- <nav id="navmenu" class="navmenu">
+ <nav id="navmenu" class="navmenu" aria-label="Main navigation">
  <ul>
  <li><a href="index.html">Home</a></li>
  <li><a href="about.html">About</a></li>
@@ -81,11 +82,11 @@
  <!-- Page Title -->
  <div class="page-title light-background">
  <div class="container d-lg-flex justify-content-between align-items-center">
- <h1 class="mb-2 mb-lg-0">404</h1>
- <nav class="breadcrumbs">
+ <h1 class="mb-2 mb-lg-0">Page not found</h1>
+ <nav class="breadcrumbs" aria-label="Breadcrumb">
  <ol>
  <li><a href="index.html">Home</a></li>
- <li class="current">404</li>
+ <li class="current" aria-current="page">Page not found</li>
  </ol>
  </nav>
  </div>
@@ -101,7 +102,7 @@
  <i class="bi bi-exclamation-circle"></i>
  </div>
 
- <h1 class="error-code mb-4">404</h1>
+ <div class="error-code mb-4">404</div>
 
  <h2 class="error-title mb-3">We could not find that page</h2>
 
