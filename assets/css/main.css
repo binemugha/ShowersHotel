@@ -179,8 +179,9 @@ h6 {
 
 .header .topbar {
   background-color: var(--background-color);
-  height: 40px;
-  padding: 0;
+  height: auto;
+  min-height: 40px;
+  padding: 6px 0;
   font-size: 14px;
   transition: all 0.5s;
 }
@@ -253,6 +254,8 @@ h6 {
 
 .scrolled .header .topbar {
   height: 0;
+  min-height: 0;
+  padding: 0;
   visibility: hidden;
   overflow: hidden;
 }

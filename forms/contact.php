@@ -6,8 +6,8 @@
   * For more info and help: https://bootstrapmade.com/php-email-form/
   */
 
-  // Use the hotel's monitored reservations inbox.
-  $receiving_email_address = 'stay@showershotel.com';
+  // Use the hotel's monitored reservations inboxes.
+  $receiving_email_address = 'showershotel@yahoo.com, showershotel@gmail.com';
 
   if( file_exists($php_email_form = '../assets/vendor/php-email-form/php-email-form.php' )) {
     include( $php_email_form );
