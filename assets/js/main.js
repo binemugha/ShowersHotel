@@ -11,15 +11,39 @@
 
   /**
    * Apply .scrolled class to the body as the page is scrolled down
+   *
+   * Uses a little hysteresis (collapses past 100px, expands again below
+   * 30px) so the class cannot flicker when the collapsing header changes
+   * the page height around the threshold. Updates are throttled to one
+   * per animation frame to keep scrolling smooth.
    */
   function toggleScrolled() {
     const selectBody = document.querySelector('body');
     const selectHeader = document.querySelector('#header');
+    if (!selectHeader) return;
     if (!selectHeader.classList.contains('scroll-up-sticky') && !selectHeader.classList.contains('sticky-top') && !selectHeader.classList.contains('fixed-top')) return;
-    window.scrollY > 100 ? selectBody.classList.add('scrolled') : selectBody.classList.remove('scrolled');
+
+    const isScrolled = selectBody.classList.contains('scrolled');
+    const scrollY = window.scrollY;
+
+    if (!isScrolled && scrollY > 100) {
+      selectBody.classList.add('scrolled');
+    } else if (isScrolled && scrollY < 30) {
+      selectBody.classList.remove('scrolled');
+    }
   }
 
-  document.addEventListener('scroll', toggleScrolled);
+  let scrolledUpdateQueued = false;
+  function onScrollToggleScrolled() {
+    if (scrolledUpdateQueued) return;
+    scrolledUpdateQueued = true;
+    window.requestAnimationFrame(() => {
+      toggleScrolled();
+      scrolledUpdateQueued = false;
+    });
+  }
+
+  document.addEventListener('scroll', onScrollToggleScrolled, { passive: true });
   window.addEventListener('load', toggleScrolled);
 
   /**

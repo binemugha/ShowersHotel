@@ -57,6 +57,9 @@
 /* Smooth scroll */
 :root {
   scroll-behavior: smooth;
+  /* Stop the browser from re-anchoring the page while the sticky header
+     collapses, which otherwise fights the scroll handler and causes jitter. */
+  overflow-anchor: none;
 }
 
 /*--------------------------------------------------------------
@@ -172,7 +175,7 @@ h6 {
   --heading-color: #ffffff;
   --contrast-color: #ffffff;
   color: var(--default-color);
-  transition: all 0.5s;
+  transition: box-shadow 0.5s ease;
   z-index: 997;
   background-color: var(--background-color);
 }
@@ -183,7 +186,8 @@ h6 {
   min-height: 40px;
   padding: 6px 0;
   font-size: 14px;
-  transition: all 0.5s;
+  overflow: hidden;
+  transition: max-height 0.4s ease, min-height 0.4s ease, padding 0.4s ease;
 }
 
 .header .topbar .contact-info i {
@@ -255,9 +259,21 @@ h6 {
 .scrolled .header .topbar {
   height: 0;
   min-height: 0;
-  padding: 0;
+  padding-top: 0;
+  padding-bottom: 0;
   visibility: hidden;
-  overflow: hidden;
+}
+
+@media (min-width: 1200px) {
+  /* A fixed upper bound lets the topbar animate from 0 back up to its
+     real height instead of snapping open when .scrolled is removed. */
+  .header .topbar {
+    max-height: 40px;
+  }
+
+  .scrolled .header .topbar {
+    max-height: 0;
+  }
 }
 
 /*--------------------------------------------------------------
