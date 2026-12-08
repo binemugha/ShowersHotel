@@ -138,17 +138,28 @@
   /**
    * Initiate glightbox
    */
-  if (typeof GLightbox === 'function') {
-    GLightbox({
+  let glightboxInstance;
+  function initGlightbox() {
+    if (typeof GLightbox !== 'function') return;
+    if (glightboxInstance && typeof glightboxInstance.reload === 'function') {
+      glightboxInstance.reload();
+      return;
+    }
+    glightboxInstance = GLightbox({
       selector: '.glightbox'
     });
   }
+
+  initGlightbox();
+  window.addEventListener('showers:gallery-libs-ready', initGlightbox);
 
   /**
    * Init swiper sliders
    */
   function initSwiper() {
+    if (typeof Swiper !== 'function') return;
     document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
+      if (swiperElement.classList.contains('swiper-initialized')) return;
       let config = JSON.parse(
         swiperElement.querySelector(".swiper-config").innerHTML.trim()
       );
@@ -162,11 +173,13 @@
   }
 
   window.addEventListener("load", initSwiper);
+  window.addEventListener('showers:gallery-libs-ready', initSwiper);
 
   /**
    * Init isotope layout and filters
    */
   document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
+    if (typeof Isotope !== 'function' || typeof imagesLoaded !== 'function') return;
     let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';

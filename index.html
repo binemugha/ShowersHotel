@@ -86,12 +86,14 @@
  <!-- Fonts -->
  <link href="https://fonts.googleapis.com" rel="preconnect">
  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600&family=Josefin+Sans:wght@200;400;600;700;800&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,400;0,500;0,700;1,400&family=Poppins:wght@400;500;600;700&family=Josefin+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+ <!-- Preload LCP hero image -->
+ <link rel="preload" as="image" href="assets/img/hotel/showcase-3-1280.avif" imagesrcset="assets/img/hotel/showcase-3-480.avif 480w, assets/img/hotel/showcase-3-768.avif 768w, assets/img/hotel/showcase-3-1280.avif 1280w" imagesizes="(max-width: 991px) 100vw, 600px" type="image/avif" fetchpriority="high">
 
  <!-- Vendor CSS Files -->
  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
- <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet"> <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
- <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+ <link href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
 
  <!-- Main CSS File -->
  <link href="assets/css/main.css" rel="stylesheet">
@@ -1241,12 +1243,76 @@
  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
  <!-- Vendor JS Files -->
- <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
- <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
- <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+ <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
 
  <!-- Main JS File -->
- <script src="assets/js/main.js"></script>
+ <script src="assets/js/main.js" defer></script>
+ <script>
+  /**
+   * Defer below-the-fold gallery libraries until the gallery is near the viewport.
+   * This keeps the home page's initial JS/CSS payload smaller.
+   */
+  window.addEventListener('load', function () {
+   const gallery = document.querySelector('.gallery-showcase .init-swiper');
+   if (!gallery) return;
+
+   const loadScript = (src) => new Promise((resolve, reject) => {
+    const existing = document.querySelector(`script[data-dynamic-src="${src}"]`);
+    if (existing) {
+     if (existing.dataset.loaded === 'true') return resolve();
+     existing.addEventListener('load', () => resolve(), { once: true });
+     existing.addEventListener('error', reject, { once: true });
+     return;
+    }
+    const script = document.createElement('script');
+    script.src = src;
+    script.defer = true;
+    script.async = false;
+    script.dataset.dynamicSrc = src;
+    script.addEventListener('load', () => { script.dataset.loaded = 'true'; resolve(); }, { once: true });
+    script.addEventListener('error', reject, { once: true });
+    document.body.appendChild(script);
+   });
+
+   const loadStyle = (href) => {
+    if (document.querySelector(`link[data-dynamic-href="${href}"]`)) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = href;
+    link.dataset.dynamicHref = href;
+    document.head.appendChild(link);
+   };
+
+   let started = false;
+   const loadGalleryLibs = async () => {
+    if (started) return;
+    started = true;
+    loadStyle('assets/vendor/glightbox/css/glightbox.min.css');
+    loadStyle('assets/vendor/swiper/swiper-bundle.min.css');
+    try {
+     await loadScript('assets/vendor/glightbox/js/glightbox.min.js');
+     await loadScript('assets/vendor/swiper/swiper-bundle.min.js');
+     window.dispatchEvent(new Event('showers:gallery-libs-ready'));
+    } catch (e) {
+     // Gallery enhancement libs are optional; the page remains usable without them.
+    }
+   };
+
+   if (!('IntersectionObserver' in window)) {
+    loadGalleryLibs();
+    return;
+   }
+
+   const observer = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+     observer.disconnect();
+     loadGalleryLibs();
+    }
+   }, { rootMargin: '300px 0px' });
+
+   observer.observe(gallery);
+  });
+ </script>
 
 </body>
 
