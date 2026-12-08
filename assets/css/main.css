@@ -1318,6 +1318,12 @@ section,
   overflow: hidden;
 }
 
+.rooms-showcase .hero-room-showcase .showcase-image-container picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 .rooms-showcase .hero-room-showcase .showcase-image-container img {
   width: 100%;
   height: 100%;
