@@ -66,12 +66,11 @@
  <!-- Fonts -->
  <link href="https://fonts.googleapis.com" rel="preconnect">
  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
- <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Josefin+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+ <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Poppins:wght@400;500;600&family=Josefin+Sans:wght@200;400;600;700;800&display=swap" rel="stylesheet">
 
  <!-- Vendor CSS Files -->
  <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
- <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet"> <link href="../assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
- <link href="../assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+ <link href="../assets/vendor/bootstrap-icons/bootstrap-icons.min.css" rel="stylesheet">
 
  <!-- Main CSS File -->
  <link href="../assets/css/main.css" rel="stylesheet">
@@ -105,8 +104,6 @@
 
  <div class="container position-relative d-flex align-items-center justify-content-between">
  <a href="../" class="logo d-flex align-items-center">
- <!-- Uncomment the line below if you also wish to use an image logo -->
- <!-- <img src="../assets/img/logo.webp" alt=""> -->
  <span class="sitename">Showers Hotel</span>
  </a>
 
@@ -185,17 +182,26 @@
  <div class="about-gallery">
  <div class="row g-3">
  <div class="col-6">
- <img src="../assets/img/restaurant/showcase-3.webp" class="img-fluid rounded" alt="Interior of The Niger Kitchen restaurant in Asaba" width="1280" height="720" decoding="async" loading="eager">
+ <picture>
+  <source srcset="../assets/img/restaurant/showcase-3-480.avif 480w, ../assets/img/restaurant/showcase-3-768.avif 768w, ../assets/img/restaurant/showcase-3-1280.avif 1280w" sizes="(max-width: 991px) 50vw, 300px" type="image/avif">
+  <img src="../assets/img/restaurant/showcase-3.webp" class="img-fluid rounded" alt="Interior of The Niger Kitchen restaurant in Asaba" width="1280" height="720" decoding="async" loading="eager">
+ </picture>
  </div>
  <div class="col-6">
- <img src="../assets/img/restaurant/showcase-8.webp" class="img-fluid rounded" alt="Dining tables at The Niger Kitchen" width="1280" height="960" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/showcase-8-480.avif 480w, ../assets/img/restaurant/showcase-8-768.avif 768w, ../assets/img/restaurant/showcase-8-1280.avif 1280w" sizes="(max-width: 991px) 50vw, 300px" type="image/avif">
+  <img src="../assets/img/restaurant/showcase-8.webp" class="img-fluid rounded" alt="Dining tables at The Niger Kitchen" width="1280" height="960" decoding="async" loading="lazy">
+ </picture>
  </div>
  <div class="col-12 mt-3">
  <div class="years-badge">
  <span class="number">Daily</span>
  <span class="text">Breakfast &amp; fresh coffee</span>
  </div>
- <img src="../assets/img/restaurant/showcase-6.webp" class="img-fluid rounded" alt="Breakfast and fresh coffee at The Niger Kitchen" width="1280" height="960" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/showcase-6-480.avif 480w, ../assets/img/restaurant/showcase-6-768.avif 768w, ../assets/img/restaurant/showcase-6-1280.avif 1280w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/showcase-6.webp" class="img-fluid rounded" alt="Breakfast and fresh coffee at The Niger Kitchen" width="1280" height="960" decoding="async" loading="lazy">
+ </picture>
  </div>
  </div>
  </div>
@@ -213,7 +219,7 @@
  <div class="container section-title">
  <span class="description-title">Menu</span>
  <h2>A menu for everyday occasions</h2>
- <p>Seasonal dishes, clear dietary labels, and prices shown before you order.</p>
+ <p>Seasonal dishes, clear dietary labels, and fresh local ingredients.</p>
  </div><!-- End Section Title -->
 
  <div class="container">
@@ -235,88 +241,104 @@
  <!-- Regular Menu Items -->
  <div class="col-lg-6 isotope-item filter-starters">
  <div class="menu-item d-flex align-items-center gap-4">
- <img src="../assets/img/restaurant/starter-2.webp" alt="Peppered Chicken starter at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/starter-2-480.avif 480w, ../assets/img/restaurant/starter-2-768.avif 768w, ../assets/img/restaurant/starter-2-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/starter-2.webp" alt="Peppered Chicken starter at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Peppered Chicken <span class="menu-tag">Spicy</span></h5>
  <p>Grilled chicken pieces tossed in a pepper sauce with onions and fresh herbs.</p>
- <div class="price">₦8,500</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-starters">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/starter-5.webp" alt="Crispy Prawns with lime and chilli dipping sauce" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/starter-5-480.avif 480w, ../assets/img/restaurant/starter-5-768.avif 768w, ../assets/img/restaurant/starter-5-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/starter-5.webp" alt="Crispy Prawns with lime and chilli dipping sauce" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Crispy Prawns <span class="menu-tag">Seafood</span></h5>
  <p>Lightly fried prawns with fresh lime and a chilli dipping sauce.</p>
- <div class="price">₦10,000</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-main">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/main-1.webp" alt="Native Jollof Rice at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/main-1-480.avif 480w, ../assets/img/restaurant/main-1-768.avif 768w, ../assets/img/restaurant/main-1-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/main-1.webp" alt="Native Jollof Rice at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Native Jollof Rice <span class="menu-tag">Local favourite</span></h5>
  <p>Smoky jollof rice with peppers and seasonal vegetables, served with grilled chicken or fish.</p>
- <div class="price">₦18,000</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-main">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/main-4.webp" alt="Peppered Goat Meat with fried plantain" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/main-4-480.avif 480w, ../assets/img/restaurant/main-4-768.avif 768w, ../assets/img/restaurant/main-4-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/main-4.webp" alt="Peppered Goat Meat with fried plantain" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Peppered Goat Meat <span class="menu-tag">Chef's Choice</span></h5>
  <p>Slow-cooked goat meat in a rich pepper sauce, served with fried plantain and seasonal vegetables.</p>
- <div class="price">₦22,000</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-dessert">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/dessert-2.webp" alt="Chocolate Lava Cake with vanilla ice cream" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/dessert-2-480.avif 480w, ../assets/img/restaurant/dessert-2-768.avif 768w, ../assets/img/restaurant/dessert-2-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/dessert-2.webp" alt="Chocolate Lava Cake with vanilla ice cream" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Chocolate Lava Cake <span class="menu-tag">Gluten Free</span></h5>
  <p>Warm dark-chocolate cake with a soft centre and vanilla ice cream.</p>
- <div class="price">₦9,000</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-dessert">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/dessert-7.webp" alt="Tiramisu at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/dessert-7-480.avif 480w, ../assets/img/restaurant/dessert-7-768.avif 768w, ../assets/img/restaurant/dessert-7-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/dessert-7.webp" alt="Tiramisu at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Tiramisu <span class="menu-tag">Classic</span></h5>
  <p>Espresso-soaked sponge layered with mascarpone and dusted with cocoa.</p>
- <div class="price">₦8,500</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-drinks">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/drink-3.webp" alt="Asaba Spritz with a citrus garnish" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/drink-3-480.avif 480w, ../assets/img/restaurant/drink-3-768.avif 768w, ../assets/img/restaurant/drink-3-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/drink-3.webp" alt="Asaba Spritz with a citrus garnish" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Asaba Spritz <span class="menu-tag">Alcoholic</span></h5>
  <p>Gin, grapefruit, elderflower, and sparkling wine with a citrus garnish.</p>
- <div class="price">₦12,000</div>
  </div>
  </div>
  </div>
 
  <div class="col-lg-6 isotope-item filter-drinks">
  <div class="d-flex menu-item align-items-center gap-4">
- <img src="../assets/img/restaurant/drink-8.webp" alt="Berry Smoothie at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/drink-8-480.avif 480w, ../assets/img/restaurant/drink-8-768.avif 768w, ../assets/img/restaurant/drink-8-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/drink-8.webp" alt="Berry Smoothie at The Niger Kitchen" class="menu-img img-fluid rounded-3" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-content">
  <h5>Berry Smoothie <span class="menu-tag">Non-Alcoholic</span></h5>
  <p>Mixed berries, banana, yoghurt, and apple juice blended to order.</p>
- <div class="price">₦7,500</div>
  </div>
  </div>
  </div>
@@ -340,7 +362,10 @@
  <div class="col-md-6">
  <div class="menu-item special-item">
  <div class="menu-item-img">
- <img src="../assets/img/restaurant/main-3.webp" alt="Mediterranean Grilled Salmon with herb couscous" class="img-fluid" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/main-3-480.avif 480w, ../assets/img/restaurant/main-3-768.avif 768w, ../assets/img/restaurant/main-3-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/main-3.webp" alt="Mediterranean Grilled Salmon with herb couscous" class="img-fluid" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-item-badges">
  <span class="badge-special">Special</span>
  <span class="badge-vegan">House special</span>
@@ -349,14 +374,16 @@
  <div class="menu-item-content">
  <h4>Mediterranean Grilled Salmon</h4>
  <p>Grilled salmon with charred lemon, herb couscous, roast peppers, and salsa verde.</p>
- <div class="menu-item-price">₦24,000</div>
  </div>
  </div>
  </div>
  <div class="col-md-6">
  <div class="menu-item special-item">
  <div class="menu-item-img">
- <img src="../assets/img/restaurant/main-7.webp" alt="Signature Ribeye Steak with crispy potatoes" class="img-fluid" width="1024" height="683" decoding="async" loading="lazy">
+ <picture>
+  <source srcset="../assets/img/restaurant/main-7-480.avif 480w, ../assets/img/restaurant/main-7-768.avif 768w, ../assets/img/restaurant/main-7-1024.avif 1024w" sizes="(max-width: 991px) 100vw, 600px" type="image/avif">
+  <img src="../assets/img/restaurant/main-7.webp" alt="Signature Ribeye Steak with crispy potatoes" class="img-fluid" width="1024" height="683" decoding="async" loading="lazy">
+ </picture>
  <div class="menu-item-badges">
  <span class="badge-special">Special</span>
  <span class="badge-spicy">Spicy</span>
@@ -365,7 +392,6 @@
  <div class="menu-item-content">
  <h4>Signature Ribeye Steak</h4>
  <p>Chargrilled ribeye with crispy potatoes, seasonal vegetables, and peppercorn sauce.</p>
- <div class="menu-item-price">₦32,000</div>
  </div>
  </div>
  </div>
@@ -438,14 +464,8 @@
  <!-- Scroll Top -->
  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
 
- <!-- Preloader -->
- <div id="preloader"></div>
-
  <!-- Vendor JS Files -->
  <script src="../assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
- <script src="../assets/vendor/php-email-form/validate.js"></script>
- <script src="../assets/vendor/glightbox/js/glightbox.min.js"></script>
- <script src="../assets/vendor/swiper/swiper-bundle.min.js"></script>
  <script src="../assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
  <script src="../assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
 
